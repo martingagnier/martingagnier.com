@@ -314,7 +314,7 @@
     { "name": "Toolkit", "tier": "section", "path": "src/components/sections/Toolkit.astro", "props": [] }
   ],
   "pages": [
-    { "name": "Coffre à outils", "path": "src/pages/outils/index.astro", "locales": ["fr-CA"] },
+    { "name": "Mon coffre à outils", "path": "src/pages/outils/index.astro", "locales": ["fr-CA"] },
     { "name": "Home", "path": "src/pages/index.astro", "locales": ["en"] },
     { "name": "About", "path": "src/pages/about.astro", "locales": ["en"] },
     { "name": "Services", "path": "src/pages/services.astro", "locales": ["en"] },
