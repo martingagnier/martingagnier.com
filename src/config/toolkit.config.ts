@@ -1,7 +1,6 @@
 export interface Tool {
   name: string;
   featured?: {
-    anchor: string;
     stage: "audit" | "strategy" | "roadmap" | "monitoring";
   };
   url: string;
@@ -16,14 +15,14 @@ export const activeToolGroups = [
     tools: [
       {
         name: "Google Search Console",
-        featured: { anchor: "google-search-console", stage: "monitoring" },
+        featured: { stage: "monitoring" },
         url: "https://search.google.com/search-console/about",
         role: "Je suis les impressions, les clics et l’indexation dans la recherche Google.",
         useCase: "Repérer les pages de catégorie dont les impressions progressent alors que les clics stagnent.",
       },
       {
         name: "Google Analytics 4 (GA4)",
-        featured: { anchor: "ga4", stage: "monitoring" },
+        featured: { stage: "monitoring" },
         url: "https://marketingplatform.google.com/about/analytics/",
         role: "Je relie l’acquisition organique aux comportements et aux événements clés sur le site.",
         useCase: "Comparer les formulaires soumis à partir des pages d’entrée organiques en français et en anglais.",
@@ -42,14 +41,14 @@ export const activeToolGroups = [
       },
       {
         name: "Ahrefs",
-        featured: { anchor: "ahrefs", stage: "strategy" },
+        featured: { stage: "strategy" },
         url: "https://ahrefs.com/",
         role: "J’analyse la concurrence, les mots-clés et les liens entrants pour repérer des possibilités de croissance.",
         useCase: "Trouver des sujets de catégorie que des concurrents couvrent et que le site laisse de côté.",
       },
       {
         name: "Screaming Frog SEO Spider",
-        featured: { anchor: "screaming-frog", stage: "audit" },
+        featured: { stage: "audit" },
         url: "https://www.screamingfrog.co.uk/seo-spider/",
         role: "J’explore les sites pour examiner leur structure, leurs liens internes et leurs directives d’indexation.",
         useCase: "Repérer les liens internes qui pointent vers des URL redirigées ou en erreur.",
@@ -93,7 +92,7 @@ export const activeToolGroups = [
       },
       {
         name: "ChatGPT",
-        featured: { anchor: "chatgpt", stage: "roadmap" },
+        featured: { stage: "roadmap" },
         url: "https://chatgpt.com/",
         role: "Je m’en sers pour organiser des hypothèses et mettre à l’épreuve la structure d’un document de travail.",
         useCase: "Transformer des notes d’audit dépersonnalisées en un plan que je révise moi-même.",

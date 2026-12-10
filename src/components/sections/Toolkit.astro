@@ -1,6 +1,6 @@
 ---
 import { activeToolGroups, exploratoryTools, previousTools, type Tool } from "../../config/toolkit.config";
-import { Card, Container, Grid, Section } from "../ui";
+import { Container, Section } from "../ui";
 
 const featuredTools = activeToolGroups
   .flatMap<Tool>(({ tools }) => tools)
@@ -72,22 +72,6 @@ const sections: {
           ))}
         </div>
       </figure>
-      <Grid cols={3} gap="md">
-        {featuredTools.map(({ name, featured, url, role, useCase }) => (
-          <Card>
-            <div class="toolkit-featured__entry">
-              <h3 id={featured.anchor}>
-                <a class="toolkit-link text-link" href={url} target="_blank" rel="noopener noreferrer">
-                  {name}<span class="external-link-indicator" aria-hidden="true">↗</span>
-                  <span class="sr-only"> (nouvel onglet)</span>
-                </a>
-              </h3>
-              <p>{role}</p>
-              <p><strong>Cas d’utilisation</strong><br />{useCase}</p>
-            </div>
-          </Card>
-        ))}
-      </Grid>
     </section>
 
     {sections.map(({ id, title, intro, groups }) => (
@@ -133,13 +117,8 @@ const sections: {
     background: var(--primary-muted);
   }
 
-  .toolkit-featured__entry {
-    display: grid;
-    gap: var(--space-sm);
-  }
-
   .toolkit-matrix {
-    margin: 0 0 var(--space-lg);
+    margin: 0;
   }
 
   .toolkit-matrix figcaption {
@@ -188,12 +167,6 @@ const sections: {
     display: inline-block;
   }
 
-  .toolkit-featured__entry h3 {
-    margin: 0;
-    font-size: var(--text-lg);
-    scroll-margin-block-start: var(--space-3xl);
-  }
-
   .toolkit-section--previous h2 {
     color: var(--foreground);
     font-size: var(--text-xl);
@@ -233,15 +206,13 @@ const sections: {
     background: var(--background);
   }
 
-  .toolkit-row p,
-  .toolkit-featured__entry p {
+  .toolkit-row p {
     margin: 0;
     color: var(--muted-foreground);
     line-height: var(--leading-body, var(--leading-relaxed));
   }
 
   .toolkit-row strong,
-  .toolkit-featured__entry strong,
   .toolkit-link {
     color: var(--foreground);
     font-weight: var(--font-weight-semibold);
