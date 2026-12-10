@@ -21,6 +21,7 @@ export interface NavItem {
 export const mainNav: NavItem[] = [
   { href: "/", labelKey: "nav.home" },
   { href: "/about", labelKey: "nav.about" },
+  { href: "/outils/", labelKey: "nav.toolkit" },
   { href: "/services", labelKey: "nav.services" },
   { href: "/pricing", labelKey: "nav.pricing" },
   { href: "/blog", labelKey: "nav.blog" },
@@ -33,6 +34,7 @@ export const footerNav = {
   product: [
     { href: "/services", labelKey: "nav.services" },
     { href: "/pricing", labelKey: "nav.pricing" },
+    { href: "/outils/", labelKey: "nav.toolkit" },
   ] as const,
   /** Legal pages and terms */
   legal: [

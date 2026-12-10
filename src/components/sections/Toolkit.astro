@@ -1,0 +1,273 @@
+---
+import { activeToolGroups, exploratoryTools, previousTools, type Tool } from "../../config/toolkit.config";
+import { Card, Container, Grid, Section } from "../ui";
+
+const featuredTools = activeToolGroups
+  .flatMap<Tool>(({ tools }) => tools)
+  .filter((tool): tool is Tool & { featured: NonNullable<Tool["featured"]> } =>
+    tool.featured !== undefined,
+  );
+const remainingActiveGroups = activeToolGroups
+  .map((group) => ({ ...group, tools: group.tools.filter((tool) => !tool.featured) }))
+  .filter(({ tools }) => tools.length > 0);
+
+const quadrants = [
+  { stage: "audit", title: "Audit et diagnostic" },
+  { stage: "strategy", title: "Stratégie" },
+  { stage: "roadmap", title: "Feuille de route et priorisation" },
+  { stage: "monitoring", title: "Mesure et suivi" },
+] as const;
+
+const sections: {
+  id: string;
+  title: string;
+  intro?: string;
+  groups: { id?: string; title?: string; note?: string; tools: Tool[] }[];
+}[] = [
+  { id: "actif", title: "Coffre à outils actuel", groups: remainingActiveGroups },
+  {
+    id: "exploration",
+    title: "Nouveaux outils à explorer",
+    intro: "Les plateformes que j’observe ou que je teste avant de les intégrer à ma pratique.",
+    groups: [{ tools: exploratoryTools }],
+  },
+  {
+    id: "anterieurs",
+    title: "Outils utilisés par le passé",
+    intro: "Des outils utilisés lors d’expériences ou de mandats antérieurs.",
+    groups: [{ tools: previousTools }],
+  },
+];
+---
+
+<Section spacing="md">
+  <Container>
+    <section class="toolkit-section toolkit-featured" aria-labelledby="essentiels">
+      <h2 id="essentiels">Outils SEO en vedette</h2>
+      <figure class="toolkit-matrix">
+        <figcaption>Les grandes étapes du mandat</figcaption>
+        <div class="toolkit-matrix__grid">
+          {quadrants.map(({ stage, title }, index) => (
+            <div class="toolkit-matrix__quadrant">
+              <h3><strong>Cadran {index + 1}</strong><span>{title}</span></h3>
+              <ul role="list">
+                {featuredTools
+                  .filter(({ featured }) => featured.stage === stage)
+                  .map(({ name, featured }) => (
+                    <li><a class="text-link" href={`#${featured.anchor}`}>{name}</a></li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </figure>
+      <Grid cols={3} gap="md">
+        {featuredTools.map(({ name, featured, url, role, useCase }) => (
+          <Card>
+            <div class="toolkit-featured__entry">
+              <h3 id={featured.anchor}>
+                <a class="toolkit-link text-link" href={url} target="_blank" rel="noopener noreferrer">
+                  {name}<span class="external-link-indicator" aria-hidden="true">↗</span>
+                  <span class="sr-only"> (nouvel onglet)</span>
+                </a>
+              </h3>
+              <p>{role}</p>
+              <p><strong>Cas d’utilisation</strong><br />{useCase}</p>
+            </div>
+          </Card>
+        ))}
+      </Grid>
+    </section>
+
+    {sections.map(({ id, title, intro, groups }) => (
+      <section class:list={["toolkit-section", { "toolkit-section--previous": id === "anterieurs" }]} aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        {intro && <p class="toolkit-note">{intro}</p>}
+        {groups.map((group) => (
+          <div class="toolkit-group">
+            {group.title && <h3 id={group.id}>{group.title}</h3>}
+            {group.note && <p class="toolkit-note">{group.note}</p>}
+            <ul class="toolkit-list" role="list">
+              {group.tools.map(({ name, url, role, useCase }) => (
+                <li class="toolkit-row">
+                  <a class="toolkit-link text-link" href={url} target="_blank" rel="noopener noreferrer">
+                    {name}<span class="external-link-indicator" aria-hidden="true">↗</span>
+                    <span class="sr-only"> (nouvel onglet)</span>
+                  </a>
+                  <p>{role}</p>
+                  <p><strong>Cas d’utilisation</strong><br />{useCase}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))}
+  </Container>
+</Section>
+
+<style>
+  .toolkit-section + .toolkit-section {
+    margin-block-start: var(--space-2xl);
+  }
+
+  .toolkit-section h2 {
+    margin: 0 0 var(--space-md);
+  }
+
+  .toolkit-featured {
+    padding: clamp(var(--space-md), 4vw, var(--space-xl));
+    border: 1px solid color-mix(in oklab, var(--primary) 45%, var(--border));
+    border-radius: var(--radius-2xl);
+    background: var(--primary-muted);
+  }
+
+  .toolkit-featured__entry {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .toolkit-matrix {
+    margin: 0 0 var(--space-lg);
+  }
+
+  .toolkit-matrix figcaption {
+    margin-block-end: var(--space-sm);
+    color: var(--foreground);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .toolkit-matrix__grid {
+    display: grid;
+    overflow: hidden;
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--border);
+  }
+
+  .toolkit-matrix__quadrant {
+    min-inline-size: 0;
+    padding: var(--space-md);
+    background: var(--card);
+  }
+
+  .toolkit-matrix__quadrant h3 {
+    display: grid;
+    gap: var(--spacing-1);
+    margin: 0 0 var(--space-sm);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+  }
+
+  .toolkit-matrix__quadrant h3 strong {
+    color: var(--foreground);
+  }
+
+  .toolkit-matrix__quadrant ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toolkit-matrix__quadrant a {
+    display: inline-block;
+    font-weight: var(--font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .toolkit-featured__entry h3 {
+    margin: 0;
+    font-size: var(--text-lg);
+    scroll-margin-block-start: var(--space-3xl);
+  }
+
+  .toolkit-section--previous h2 {
+    color: var(--foreground);
+    font-size: var(--text-xl);
+  }
+
+  .toolkit-group + .toolkit-group {
+    margin-block-start: var(--space-xl);
+  }
+
+  .toolkit-group h3 {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--text-lg);
+  }
+
+  .toolkit-note {
+    margin: 0 0 var(--space-md);
+    color: var(--muted-foreground);
+  }
+
+  .toolkit-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .toolkit-row {
+    display: grid;
+    align-items: start;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border-block-start: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .toolkit-section--previous .toolkit-row {
+    background: var(--background);
+  }
+
+  .toolkit-row p,
+  .toolkit-featured__entry p {
+    margin: 0;
+    color: var(--muted-foreground);
+    line-height: var(--leading-body, var(--leading-relaxed));
+  }
+
+  .toolkit-row strong,
+  .toolkit-featured__entry strong,
+  .toolkit-link {
+    color: var(--foreground);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .toolkit-link {
+    justify-self: start;
+    overflow-wrap: anywhere;
+  }
+
+  .toolkit-link,
+  .toolkit-matrix__quadrant a {
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 0.18em;
+  }
+
+  .toolkit-link:is(:hover, :focus-visible),
+  .toolkit-matrix__quadrant a:is(:hover, :focus-visible) {
+    text-decoration-color: var(--primary-hover);
+  }
+
+  .toolkit-link .external-link-indicator {
+    margin-inline-start: var(--spacing-1);
+    color: var(--primary);
+  }
+
+  @media (width >= 768px) {
+    .toolkit-matrix__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .toolkit-row {
+      grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 1.5fr));
+      gap: var(--space-lg);
+    }
+  }
+</style>

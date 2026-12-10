@@ -1,0 +1,35 @@
+---
+import { Toolkit } from "../../components/sections";
+import { Container } from "../../components/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Coffre à outils | Martin Gagnier";
+const description = "Les outils que j’utilise pour mesurer la visibilité organique, mener des audits SEO, structurer mes analyses et collaborer avec les équipes internes.";
+const canonical = new URL("/outils/", Astro.site);
+---
+
+<BaseLayout title={title} description={description} path="/outils/" documentLanguage="fr-CA">
+  <Fragment slot="seo">
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:site_name" content="Martin Gagnier" />
+  </Fragment>
+
+  <Container>
+    <h1 class="toolkit-title">Coffre à outils</h1>
+  </Container>
+  <Toolkit />
+</BaseLayout>
+
+<style>
+  .toolkit-title {
+    margin: 0;
+    padding-block-start: var(--space-2xl);
+  }
+</style>

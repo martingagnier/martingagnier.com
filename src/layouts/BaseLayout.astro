@@ -16,6 +16,7 @@ export interface Props {
   title: string;
   description?: string;
   locale?: Locale;
+  documentLanguage?: string;
   path?: string;
   ogImage?: string;
   showHeader?: boolean;
@@ -32,6 +33,7 @@ const {
   title,
   description = SITE_CONFIG.description,
   locale = currentLocale || SITE_CONFIG.defaultLocale,
+  documentLanguage = locale,
   path = "/",
   ogImage,
   showHeader = true,
@@ -52,7 +54,7 @@ function defaultOgImage(routePath: string) {
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={documentLanguage}>
   <head>
     <!-- Masque le site des moteurs de recherche -->
     <meta name="robots" content="noindex, nofollow" />
