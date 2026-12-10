@@ -53,8 +53,13 @@ const sections: {
               <ul role="list">
                 {featuredTools
                   .filter(({ featured }) => featured.stage === stage)
-                  .map(({ name, featured }) => (
-                    <li><a class="text-link" href={`#${featured.anchor}`}>{name}</a></li>
+                  .map(({ name, url }) => (
+                    <li>
+                      <a class="toolkit-link text-link" href={url} target="_blank" rel="noopener noreferrer">
+                        {name}<span class="external-link-indicator" aria-hidden="true">↗</span>
+                        <span class="sr-only"> (nouvel onglet)</span>
+                      </a>
+                    </li>
                   ))}
               </ul>
             </div>
@@ -175,8 +180,6 @@ const sections: {
 
   .toolkit-matrix__quadrant a {
     display: inline-block;
-    font-weight: var(--font-weight-semibold);
-    overflow-wrap: anywhere;
   }
 
   .toolkit-featured__entry h3 {
@@ -243,15 +246,13 @@ const sections: {
     overflow-wrap: anywhere;
   }
 
-  .toolkit-link,
-  .toolkit-matrix__quadrant a {
+  .toolkit-link {
     text-decoration: underline;
     text-decoration-color: var(--primary);
     text-underline-offset: 0.18em;
   }
 
-  .toolkit-link:is(:hover, :focus-visible),
-  .toolkit-matrix__quadrant a:is(:hover, :focus-visible) {
+  .toolkit-link:is(:hover, :focus-visible) {
     text-decoration-color: var(--primary-hover);
   }
 
